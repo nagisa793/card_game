@@ -1,0 +1,9 @@
+node_modules/
+www/
+desktop/runtime/
+desktop/render-bootstrap.js
+desktop/prepared/
+desktop/fonts/
+test-results/
+playwright-report/
+__pycache__/

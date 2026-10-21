@@ -1,0 +1,19 @@
+{
+  "name": "duel-arena-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DUEL ARENA desktop web game",
+  "scripts": {
+    "prepare:assets": "python3 scripts/prepare-font.py && node scripts/prepare-cards.mjs",
+    "build": "node scripts/build-web.mjs",
+    "test": "node --test tests/performance.test.mjs tests/desktop.test.mjs && node tests/rules-regression.cjs && node tests/optimized-rules.cjs && node tests/audio-startup.cjs",
+    "check": "npm run build && npm test",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.0",
+    "jsdom": "26.1.0"
+  },
+  "engines": { "node": ">=22" }
+}

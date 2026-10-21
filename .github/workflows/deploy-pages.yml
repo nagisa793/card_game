@@ -25,6 +25,47 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install the pinned build and test tools
+        run: |
+          npm ci
+          python3 -m pip install -r requirements-web-build.txt
+          npx playwright install --with-deps chromium webkit
+
+      - name: Prepare the original card pixels and font glyphs
+        run: npm run prepare:assets
+
+      - name: Verify the desktop build, rules and audio
+        run: npm run check
+
+      - name: Verify desktop mouse controls, menus and artwork in both browsers
+        run: npm run test:browser
+
+      - name: Keep browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-browser-checks
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 14
+
+      - name: Keep the exact tested desktop build
+        uses: actions/upload-artifact@v4
+        with:
+          name: duel-arena-desktop-web
+          path: www/
+          retention-days: 30
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
         with:
@@ -33,7 +74,7 @@ jobs:
       - name: Upload game
         uses: actions/upload-pages-artifact@v4
         with:
-          path: ./dist
+          path: ./www
 
       - name: Deploy
         id: deployment
