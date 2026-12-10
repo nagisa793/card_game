@@ -38,3 +38,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory www
 HTMLのダブルクリックではなくHTTPサーバーを使います。
 元のゲームを変更せず起動する場合は `--directory dist` も利用できます。
 ゲーム実行にChatGPTのログインや外部CDNは必要ありません。
+
+## 公開用ファイルの整理
+
+GitHub Pages には自動テスト済みの `www/` から `scripts/stage-pages.mjs` で生成した `pages-dist/` を配信します。元の `src/`、未使用の旧地面素材、生成用Python、元フォントは制作・検証用に保持し、一般配信には含めません。
